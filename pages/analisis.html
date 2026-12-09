@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados y Análisis | TeamMatch Nexo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="sub-header">
+    <div class="container sub-header-content">
+      <div class="user-summary">
+        <a href="proyectos.html" class="btn-icon" title="Volver a configuración">←</a>
+        <div>
+          <strong class="user-title" id="resProjTitle">Resultados · Proyecto Final — Sistema Web</strong>
+          <span class="user-code" id="resProjMeta">Ingeniería de Software II · 2026-2</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="confirmToast" class="save-toast" aria-live="polite"></span>
+        <button type="button" id="btnRegenerate" class="btn btn-secondary">
+          🔄 Regenerar
+        </button>
+        <a href="proyectos.html" class="btn btn-secondary">
+          ⚙️ Config.
+        </a>
+        <button type="button" id="btnConfirmTeams" class="btn btn-primary">
+          ✓ Confirmar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <!-- Tarjetas KPI superiores -->
+    <section class="kpi-grid" aria-label="Resumen de resultados">
+      <article class="kpi-card">
+        <span class="kpi-icon">🏆</span>
+        <strong class="kpi-value" id="kpiTeamsCount">3</strong>
+        <span class="kpi-label">Equipos formados</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-icon">📊</span>
+        <strong class="kpi-value" id="kpiAvgScore">81</strong>
+        <span class="kpi-label">Score promedio</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-icon">⭐</span>
+        <strong class="kpi-value" id="kpiBestTeam">T3 · 83</strong>
+        <span class="kpi-label">Mejor equipo</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-icon">👥</span>
+        <strong class="kpi-value" id="kpiStudentsCount">12</strong>
+        <span class="kpi-label">Estudiantes</span>
+      </article>
+    </section>
+
+    <!-- Gráfico de distribución de scores -->
+    <article class="card mb-16">
+      <div class="card-header-row">
+        <h3>Distribución de Scores</h3>
+        <span class="text-muted small">Escala 0 – 100</span>
+      </div>
+      <div id="scoreBarsChart" class="bars-chart"></div>
+    </article>
+
+    <!-- Lista de equipos generados -->
+    <div class="card-header-row">
+      <h3>Equipos Generados</h3>
+      <span class="text-muted small">Puedes mover integrantes manualmente antes de confirmar</span>
+    </div>
+
+    <section id="teamsResultsList" class="teams-stack"></section>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

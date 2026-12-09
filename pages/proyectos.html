@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurar Proyecto | TeamMatch Nexo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <!-- Barra superior de vista docente -->
+  <header class="sub-header">
+    <div class="container sub-header-content">
+      <div class="user-summary">
+        <a href="index.html" class="btn-icon" title="Volver al inicio">←</a>
+        <div class="avatar-circle">CP</div>
+        <div>
+          <strong class="user-title" id="headerProjTitle">Configurar Proyecto</strong>
+          <span class="user-code" id="headerProjCourse">Ingeniería de Software II · 2026-2</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="saveProjFeedback" class="save-toast" aria-live="polite"></span>
+        <button type="button" id="btnSaveProject" class="btn btn-secondary">
+          💾 Guardar
+        </button>
+        <button type="button" id="btnGenerateTop" class="btn btn-primary">
+          ⚡ Generar Equipos
+        </button>
+      </div>
+    </div>
+
+    <!-- Pestañas de configuración -->
+    <nav class="container tabs-bar" aria-label="Configuración del proyecto">
+      <button type="button" class="tab-btn active" data-tab="proj-general">📋 Proyecto</button>
+      <button type="button" class="tab-btn" data-tab="proj-skills">⚡ Habilidades</button>
+      <button type="button" class="tab-btn" data-tab="proj-roles">🎯 Roles</button>
+      <button type="button" class="tab-btn" data-tab="proj-weights">⚖️ Ponderación</button>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <!-- PESTAÑA 1: PROYECTO -->
+    <section id="tab-proj-general" class="tab-panel active">
+      <article class="card">
+        <h3 class="mb-16">Datos del Proyecto</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="inputProjName">Nombre del proyecto</label>
+            <input type="text" id="inputProjName" value="Proyecto Final — Sistema Web" />
+          </div>
+          <div class="form-group">
+            <label for="inputProjCourse">Curso</label>
+            <input type="text" id="inputProjCourse" value="Ingeniería de Software II" />
+          </div>
+          <div class="form-group">
+            <label for="inputProjSemester">Semestre</label>
+            <input type="text" id="inputProjSemester" value="2026-2" />
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Tamaño de Equipos</h3>
+        <p class="text-muted small mb-16" id="teamCalcSummary">
+          12 estudiantes inscritos → <strong>3 equipos</strong> de 4 integrantes
+        </p>
+
+        <div class="size-selector" role="radiogroup" aria-label="Integrantes por equipo">
+          <button type="button" class="size-btn" data-size="2">2</button>
+          <button type="button" class="size-btn" data-size="3">3</button>
+          <button type="button" class="size-btn active" data-size="4">4</button>
+          <button type="button" class="size-btn" data-size="5">5</button>
+          <button type="button" class="size-btn" data-size="6">6</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h3>Experiencia Objetivo del Curso</h3>
+          <span class="highlight-label" id="targetExpLabel">Intermedio</span>
+        </div>
+
+        <div class="exp-selector" role="radiogroup" aria-label="Experiencia objetivo">
+          <button type="button" class="exp-card" data-target-exp="Básico">
+            <span class="exp-icon">🌱</span>
+            <span>Básico</span>
+          </button>
+          <button type="button" class="exp-card active" data-target-exp="Intermedio">
+            <span class="exp-icon">🌿</span>
+            <span>Intermedio</span>
+          </button>
+          <button type="button" class="exp-card" data-target-exp="Avanzado">
+            <span class="exp-icon">🌳</span>
+            <span>Avanzado</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PESTAÑA 2: HABILIDADES REQUERIDAS -->
+    <section id="tab-proj-skills" class="tab-panel">
+      <article class="card">
+        <h3>Habilidades Requeridas</h3>
+        <p class="text-muted mb-16">Define las habilidades que el proyecto necesita y el nivel mínimo aceptable.</p>
+
+        <div id="reqSkillsList" class="skills-list"></div>
+
+        <p class="section-eyebrow mt-24">AGREGAR HABILIDAD REQUERIDA</p>
+        <div id="reqSkillChipsPool" class="chips-pool"></div>
+      </article>
+    </section>
+
+    <!-- PESTAÑA 3: ROLES REQUERIDOS -->
+    <section id="tab-proj-roles" class="tab-panel">
+      <article class="card">
+        <h3>Roles Requeridos por el Proyecto</h3>
+        <p class="text-muted mb-16">Selecciona qué roles deben estar cubiertos en cada equipo.</p>
+
+        <div id="reqRolesGrid" class="roles-grid"></div>
+      </article>
+    </section>
+
+    <!-- PESTAÑA 4: PONDERACIÓN -->
+    <section id="tab-proj-weights" class="tab-panel">
+      <article class="card">
+        <h3>Fórmula de Compatibilidad</h3>
+        <p class="formula-code" id="formulaDisplay">
+          Score(T) = 0.30·C + 0.20·R + 0.20·E + 0.15·D + 0.15·A
+        </p>
+        <p class="text-muted small mb-16">Ajusta los pesos — la suma debe ser 100%</p>
+
+        <div class="sliders-stack" id="weightsSliders">
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>⚡ <strong>Cobertura de Habilidades (C)</strong></span>
+              <span class="highlight-label" id="val-C">30%</span>
+            </div>
+            <p class="text-muted small">Proporción de habilidades requeridas cubiertas por el equipo</p>
+            <input type="range" min="0" max="100" step="5" value="30" data-weight="C" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>🎯 <strong>Cobertura de Roles (R)</strong></span>
+              <span class="highlight-label" id="val-R">20%</span>
+            </div>
+            <p class="text-muted small">Parte de los roles requeridos que tiene alguien en el equipo</p>
+            <input type="range" min="0" max="100" step="5" value="20" data-weight="R" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>📈 <strong>Afinidad de Experiencia (E)</strong></span>
+              <span class="highlight-label" id="val-E">20%</span>
+            </div>
+            <p class="text-muted small">Cercanía de la experiencia promedio al nivel del curso</p>
+            <input type="range" min="0" max="100" step="5" value="20" data-weight="E" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>🔀 <strong>Diversidad de Perfiles (D)</strong></span>
+              <span class="highlight-label" id="val-D">15%</span>
+            </div>
+            <p class="text-muted small">Qué tan distintos son los perfiles entre sí</p>
+            <input type="range" min="0" max="100" step="5" value="15" data-weight="D" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <span>📅 <strong>Disponibilidad Compartida (A)</strong></span>
+              <span class="highlight-label" id="val-A">15%</span>
+            </div>
+            <p class="text-muted small">Bloques horarios libres que comparten todos</p>
+            <input type="range" min="0" max="100" step="5" value="15" data-weight="A" />
+          </div>
+        </div>
+
+        <!-- Barra resumen del 100% -->
+        <div class="weights-summary-box">
+          <div class="slider-top">
+            <strong>Total de pesos</strong>
+            <strong id="totalWeightBadge" class="weight-ok">100%</strong>
+          </div>
+          <div class="stacked-bar" id="stackedWeightsBar"></div>
+          <p id="weightErrorMsg" class="weight-error-text"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Botón inferior ancho para ejecutar el motor -->
+    <button type="button" id="btnGenerateBottom" class="btn btn-primary btn-block mt-24">
+      ⚡ Generar Equipos Ahora
+    </button>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

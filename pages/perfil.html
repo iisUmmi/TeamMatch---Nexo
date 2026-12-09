@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil | TeamMatch Nexo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <!-- Barra superior de vista interna -->
+  <header class="sub-header">
+    <div class="container sub-header-content">
+      <div class="user-summary">
+        <a href="index.html" class="btn-icon" title="Volver al inicio">←</a>
+        <div class="avatar-circle" id="avatarInitials">AG</div>
+        <div>
+          <strong class="user-title" id="headerUserName">Ana García</strong>
+          <span class="user-code" id="headerUserCode">U20210001</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="saveFeedback" class="save-toast" aria-live="polite"></span>
+        <button type="button" id="btnSaveProfile" class="btn btn-primary">
+          💾 Guardar
+        </button>
+      </div>
+    </div>
+
+    <!-- Pestañas de navegación del perfil -->
+    <nav class="container tabs-bar" aria-label="Secciones del perfil">
+      <button type="button" class="tab-btn active" data-tab="info">👤 Información</button>
+      <button type="button" class="tab-btn" data-tab="skills">⚡ Habilidades</button>
+      <button type="button" class="tab-btn" data-tab="roles">🎯 Roles</button>
+      <button type="button" class="tab-btn" data-tab="schedule">📅 Horario</button>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <!-- PESTAÑA 1: INFORMACIÓN -->
+    <section id="tab-info" class="tab-panel active">
+      <article class="card">
+        <div class="profile-banner">
+          <div class="avatar-large" id="bannerInitials">AG</div>
+          <div>
+            <h2 id="bannerName">Ana García</h2>
+            <p class="text-muted" id="bannerCareer">Ing. de Sistemas · Ciclo 6</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputName">Nombre completo</label>
+            <input type="text" id="inputName" value="Ana García" />
+          </div>
+          <div class="form-group">
+            <label for="inputCode">Código de estudiante</label>
+            <input type="text" id="inputCode" value="U20210001" />
+          </div>
+          <div class="form-group">
+            <label for="inputCareer">Carrera</label>
+            <input type="text" id="inputCareer" value="Ing. de Sistemas" />
+          </div>
+          <div class="form-group">
+            <label for="inputCycle">Ciclo académico</label>
+            <input type="number" id="inputCycle" min="1" max="12" value="6" />
+          </div>
+          <div class="form-group full-width">
+            <label for="inputBio">Biografía</label>
+            <textarea id="inputBio" rows="3">Experiencia en desarrollo backend con Python y Django. Lideré 3 proyectos académicos.</textarea>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h3>Nivel de Experiencia General</h3>
+          <span class="highlight-label" id="expSelectedLabel">Avanzado</span>
+        </div>
+
+        <div class="exp-selector" role="radiogroup" aria-label="Nivel de experiencia">
+          <button type="button" class="exp-card" data-exp="Básico">
+            <span class="exp-icon">🌱</span>
+            <span>Básico</span>
+          </button>
+          <button type="button" class="exp-card" data-exp="Intermedio">
+            <span class="exp-icon">🌿</span>
+            <span>Intermedio</span>
+          </button>
+          <button type="button" class="exp-card active" data-exp="Avanzado">
+            <span class="exp-icon">🌳</span>
+            <span>Avanzado</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PESTAÑA 2: HABILIDADES -->
+    <section id="tab-skills" class="tab-panel">
+      <article class="card">
+        <h3>Habilidades Técnicas</h3>
+        <p class="text-muted mb-16">Selecciona tus habilidades y ajusta el nivel de cada una.</p>
+
+        <p class="section-eyebrow">MIS HABILIDADES (<span id="skillsCount">4</span>)</p>
+        <div id="mySkillsList" class="skills-list"></div>
+
+        <p class="section-eyebrow mt-24">AGREGAR HABILIDADES</p>
+        <div id="skillChipsPool" class="chips-pool"></div>
+      </article>
+    </section>
+
+    <!-- PESTAÑA 3: ROLES -->
+    <section id="tab-roles" class="tab-panel">
+      <article class="card">
+        <h3>Roles Preferidos</h3>
+        <p class="text-muted mb-16">Selecciona los roles que te gustaría desempeñar en el equipo.</p>
+
+        <div id="rolesGrid" class="roles-grid"></div>
+
+        <div class="selected-roles-box">
+          <span class="text-muted small">Roles seleccionados</span>
+          <div id="selectedRolesBadges" class="badges-row"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PESTAÑA 4: HORARIO -->
+    <section id="tab-schedule" class="tab-panel">
+      <article class="card">
+        <h3>Disponibilidad Horaria</h3>
+        <p class="text-muted mb-16">Marca los bloques en que puedes reunirte con tu equipo.</p>
+
+        <div class="schedule-wrapper">
+          <table class="schedule-table" aria-label="Matriz de disponibilidad semanal">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Lun</th>
+                <th>Mar</th>
+                <th>Mie</th>
+                <th>Jue</th>
+                <th>Vie</th>
+                <th>Sab</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+
+        <div class="schedule-footer">
+          <div class="legend">
+            <span><i class="legend-box active"></i> Disponible</span>
+            <span><i class="legend-box"></i> No disponible</span>
+          </div>
+          <span class="highlight-label"><span id="blocksCount">4</span> bloques seleccionados</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
